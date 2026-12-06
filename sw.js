@@ -1,6 +1,6 @@
 const ROOT = new URL('./', self.location.href);
 const PREFIX = 'sproutcare:' + ROOT.pathname + ':';
-const CACHE = PREFIX + '5.2-v1';
+const CACHE = PREFIX + '5.3-responsive-v1';
 const INDEX = new URL('index.html', ROOT).href;
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
