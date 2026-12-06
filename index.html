@@ -1268,6 +1268,36 @@
 @media(prefers-reduced-motion:reduce){.preview-float,.d5-calm .stage-panel *{animation:none!important;transition:none!important}}
 
 .d5-intro-art svg{width:100%;height:100%;animation:d51intro 3s ease-in-out infinite;transform-origin:center}.d5-intro-art[data-step="1"] svg path:first-of-type{animation:d51mask 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.d51-buddy{text-align:center;color:#2e6b3e;font-weight:800;animation:d5float 5s ease-in-out infinite}.d5-dialog{animation:d51enter .25s ease-out}.d5-calm .food-bite{animation-duration:2s!important}.d5-calm .animal-slot svg{animation-duration:24s!important}@keyframes d51intro{50%{transform:translateY(-3px)}}@keyframes d51mask{0%,100%{transform:translateY(5px);opacity:.65}50%{transform:translateY(0);opacity:1}}@keyframes d51enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.d5-intro-art svg,.d5-intro-art svg path,.d51-buddy,.d5-dialog{animation:none!important}}
+
+/* Demo5.2 — full-site night palette, illustrations retain original colors */
+:root[data-appearance="night"]{color-scheme:dark;--bg-cream:#18251f;--bg-warm:#202e27;--bg-card:#24342c;--green-light:#30483a;--green-mint:#365746;--green-sprout:#78b889;--green-deep:#b8e2bd;--yellow-soft:#51452c;--pink-soft:#503443;--text-main:#e5eee7;--text-muted:#b8c9be;--border-soft:#43594b;--shadow-soft:0 8px 24px #0002;--shadow-card:0 4px 14px #0002}
+[data-appearance="night"] body{background:linear-gradient(135deg,#101c19,#1a2925,#252331)}
+[data-appearance="night"] .app-shell{border-color:#405449;background:#18251f;color:var(--text-main)}
+[data-appearance="night"] .app-shell.theme-cloud{background:#202d3a}
+[data-appearance="night"] .app-shell.theme-animal,[data-appearance="night"] .app-shell.theme-classic{background:#203329}
+[data-appearance="night"] .app-shell.theme-star{background:#202641}
+[data-appearance="night"] :is(.top-bar,.disclaimer-bar,.panel-card,.mode-card,.session-info-card,.milestone-card,.stage-bottom-banner,.mode-pill-badge,.voice-dialog,.d5-dialog,.complete-btn.secondary){background:#24342c;color:var(--text-main);border-color:var(--border-soft)}
+[data-appearance="night"] :is(.hero-card,.complete-card){background:linear-gradient(135deg,#293d32,#34352b);border-color:#49624e;color:var(--text-main)}
+[data-appearance="night"] .app-shell.theme-star :is(.session-info-card,.milestone-card){background:#24342c;color:var(--text-main)}
+[data-appearance="night"] .mode-card.selected{background:#304a3a;border-color:#82be91}
+[data-appearance="night"] :is(.ctrl-pill,.time-btn,.custom-time-box,.time-input-group input,.d5-tools button,.d5-modal button,.d5-session button,.d5-mood-result button,.voice-dialog button,.voice-dialog select,.feed-controls button,.btn-home){background:#2d4035;color:var(--text-main);border-color:#526c5b}
+[data-appearance="night"] :is(.ctrl-pill.active,.selected-time-summary,.percent-badge,.d5-summary){background:#345442;color:#d5efda;border-color:#77ab83}
+[data-appearance="night"] .ctrl-pill.off{background:#303639;color:#c0c9c4;border-color:#58635d}
+[data-appearance="night"] :is(.ctrl-pill.lang-btn,.apply-custom-btn,.btn-pause,.milestone-card.unlocked .milestone-pct){background:#524729;color:#ffecaf;border-color:#927b45}
+[data-appearance="night"] :is(.time-btn.selected,.btn-resume,.start-cta-btn,.btn-speak,.complete-btn.primary){background:#326a48;color:#f5fff6;border-color:#86b794}
+[data-appearance="night"] .btn-restart{background:#30445c;color:#e0edff;border-color:#6785a3}
+[data-appearance="night"] :is(.adult-tag,.voice-notice){background:#543b49;color:#ffdae6;border-color:#95677e}
+[data-appearance="night"] .progress-track{background:#17271f;border-color:#536c59}
+[data-appearance="night"] .milestone-card.unlocked{background:#304237;border-color:#bda35f}
+[data-appearance="night"] .milestone-pct{background:#36453e;color:#c7d5cb}
+[data-appearance="night"] .theme-cloud .stage-panel{background:linear-gradient(#263c52,#3b5360,#30473e);border-color:#526c72}
+[data-appearance="night"] :is(.theme-animal,.theme-classic) .stage-panel{background:linear-gradient(#293e48,#3b5343,#39543d);border-color:#59745b}
+[data-appearance="night"] .theme-star .stage-panel{background:radial-gradient(circle at 50% 25%,#35436d,#202a49 68%,#1c2b36)}
+[data-appearance="night"] :is(.d5-dialog h2,.d51-buddy,.d5-mood-result,.complete-card .garden-result){color:var(--green-deep)}
+[data-appearance="night"] .d5-forest div{background:#304539;color:#e5eee7}
+[data-appearance="night"] :is(.hero-illu,.complete-illu-wrap){filter:brightness(.85)}
+[data-appearance="night"] .mode-card .mode-preview{filter:brightness(.78) saturate(.82)}
+[data-appearance="night"] :is(button,select,input):focus-visible{outline:3px solid #b8e2bd;outline-offset:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e6b3e"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -2179,6 +2209,7 @@
 
       // 原創四套循環樂曲：八小節、不同調性、和聲、節奏及音色
       const scores = {
+        home:{beat:0.96,chords:[[48,55,60,64],[52,55,59,64],[45,52,57,60],[41,48,53,60],[50,57,62,65],[43,50,55,62],[48,55,60,67],[43,50,55,59]],melody:[[67,64,60,64],[64,67,71,67],[69,64,60,64],[65,69,72,69],[65,62,69,65],[67,62,59,62],[64,67,72,67],[62,59,55,60]],wave:'piano'},
         cloud:{beat:0.92, chords:[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]], melody:[[64,67,69,67],[64,60,62,64],[65,69,72,69],[67,62,59,62],[64,67,72,67],[69,64,60,64],[65,64,62,60],[59,62,67,60]],wave:'soft'},
         animal:{beat:0.64,chords:[[53,60,65,69],[50,57,62,65],[46,53,58,62],[48,55,60,64],[53,60,65,69],[55,62,67,70],[46,53,58,62],[48,55,60,64]],melody:[[65,69,72,69,67,65],[62,65,69,72,69,65],[65,67,70,72,70,67],[64,67,72,74,72,67],[69,72,77,72,69,65],[67,70,74,70,67,62],[65,70,72,74,72,70],[67,64,62,67,65,60]],wave:'bell'},
         star:{beat:0.57,chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59],[45,52,57,64],[41,48,53,60],[50,57,62,65],[43,50,55,59]],melody:[[69,72,76,74,72,69],[65,69,72,77,76,72],[67,72,76,79,76,72],[71,74,79,74,71,67],[69,76,81,79,76,72],[69,72,77,76,72,69],[74,77,81,77,74,69],[71,74,79,76,74,67]],wave:'dream'},
@@ -2210,8 +2241,9 @@
         });
         buffers.set(mode,buffer); return buffer;
       }
+      function musicLevel(){return (bgMode==='home'?.55:1)*(state.calmLevel?.45:1)*(ducked?.20:1);}
       function refreshCalmAudio(){duckMusic(ducked);}
-      function duckMusic(value){ducked=value;if(bgGain&&ctx){bgGain.gain.cancelScheduledValues(ctx.currentTime);bgGain.gain.setTargetAtTime(value?.20:(state.calmLevel?.45:1),ctx.currentTime,.12);}}
+      function duckMusic(value){ducked=value;if(bgGain&&ctx){bgGain.gain.cancelScheduledValues(ctx.currentTime);bgGain.gain.setTargetAtTime(musicLevel(),ctx.currentTime,.12);}}
       function ensureContext() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -2291,12 +2323,12 @@
         try{source.stop(now+(immediate?0:.26));}catch(e){}
       }
       function startBackgroundMusic(mode) {
-        if(!state.soundEnabled||state.sessionStatus!=='running'||bgSource)return;
+        if(!state.soundEnabled||!(mode==='home'?state.screen==='home':state.screen==='session'&&state.sessionStatus==='running')||bgSource)return;
         if(!ensureContext())return;
         if(bgMode!==mode){bgOffset=0;bgMode=mode;}
         const source=ctx.createBufferSource(), gain=ctx.createGain();
         source.buffer=makeLoop(mode);source.loop=true;source.connect(gain);gain.connect(masterGain);
-        gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(ducked?.20:(state.calmLevel?.45:1),ctx.currentTime+.45);
+        gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(musicLevel(),ctx.currentTime+.45);
         source.onended=()=>{source.disconnect();gain.disconnect();};
         bgSource=source;bgGain=gain;bgStarted=ctx.currentTime;source.start(0,bgOffset);
       }
@@ -2401,7 +2433,7 @@
           // 若目前正在治療進行中，恢復該模式的背景旋律；暫停或完成時不播放
           if (state.screen === "session" && state.sessionStatus === "running") {
             startBackgroundMusic(state.mode);
-          }
+          } else if(state.screen === "home") { startBackgroundMusic("home"); }
         }
       }
 
@@ -3112,6 +3144,8 @@
       clearStarGameItems();
       SpeechManager.stopSpeaking();
       switchScreen("home");
+      AudioManager.resetMusic();
+      AudioManager.startBackgroundMusic("home");
       applyLanguageToUI();
     }
 
@@ -3398,6 +3432,16 @@
     const lang51=applyLanguageToUI;applyLanguageToUI=function(){lang51();updateOffline();};
     if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offlineReady=true;updateOffline();}).catch(()=>{offlineError=true;updateOffline();});}else{offlineError=true;}
     updateOffline();
+    // Demo5.2: global visual preference, no changes to session state.
+    const themeBtn=document.createElement('button');themeBtn.type='button';themeBtn.id='dayNightBtn';themeBtn.className='ctrl-pill';document.getElementById('fullscreenBtn').before(themeBtn);
+    let night=false;
+    try{const saved=localStorage.getItem('sproutcare-theme');night=saved===null?matchMedia('(prefers-color-scheme: dark)').matches:saved==='night';}catch(e){night=matchMedia('(prefers-color-scheme: dark)').matches;}
+    function renderTheme(){document.documentElement.dataset.appearance=night?'night':'day';themeBtn.textContent=night?d5('🌙 夜間模式','🌙 Night mode'):d5('☀️ 日間模式','☀️ Day mode');themeBtn.setAttribute('aria-pressed',String(night));themeBtn.setAttribute('aria-label',night?d5('切換至日間模式','Switch to day mode'):d5('切換至夜間模式','Switch to night mode'));themeBtn.classList.toggle('active',night);document.querySelector('meta[name="theme-color"]').content=night?'#18251f':'#2e6b3e';}
+    themeBtn.addEventListener('click',()=>{night=!night;try{localStorage.setItem('sproutcare-theme',night?'night':'day');}catch(e){}renderTheme();});
+    const lang52=applyLanguageToUI;applyLanguageToUI=function(){lang52();renderTheme();};
+    const unlockHomeAudio=()=>{if(state.screen==='home'&&state.soundEnabled){AudioManager.ensureContext();AudioManager.startBackgroundMusic('home');}};
+    document.addEventListener('click',unlockHomeAudio);
+    document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlockHomeAudio();});
     applyLanguageToUI();
     dom.selectedTimeValue.textContent = formatMMSS(state.durationSec);
   </script>
